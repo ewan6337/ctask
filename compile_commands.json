@@ -1,0 +1,77 @@
+[
+  {
+    "arguments": [
+      "/usr/bin/gcc",
+      "-c",
+      "-Iinclude",
+      "-Wall",
+      "-Wextra",
+      "-o",
+      "build/main",
+      "main.c"
+    ],
+    "directory": "/home/hanna/vending-machine",
+    "file": "/home/hanna/vending-machine/main.c",
+    "output": "/home/hanna/vending-machine/build/main"
+  },
+  {
+    "arguments": [
+      "/usr/bin/gcc",
+      "-c",
+      "-Iinclude",
+      "-Wall",
+      "-Wextra",
+      "-o",
+      "build/main",
+      "src/drinkman.c"
+    ],
+    "directory": "/home/hanna/vending-machine",
+    "file": "/home/hanna/vending-machine/src/drinkman.c",
+    "output": "/home/hanna/vending-machine/build/main"
+  },
+  {
+    "arguments": [
+      "/usr/bin/gcc",
+      "-c",
+      "-Iinclude",
+      "-Wall",
+      "-Wextra",
+      "-o",
+      "build/main",
+      "src/inputman.c"
+    ],
+    "directory": "/home/hanna/vending-machine",
+    "file": "/home/hanna/vending-machine/src/inputman.c",
+    "output": "/home/hanna/vending-machine/build/main"
+  },
+  {
+    "arguments": [
+      "/usr/bin/gcc",
+      "-c",
+      "-Iinclude",
+      "-Wall",
+      "-Wextra",
+      "-o",
+      "build/main",
+      "src/logman.c"
+    ],
+    "directory": "/home/hanna/vending-machine",
+    "file": "/home/hanna/vending-machine/src/logman.c",
+    "output": "/home/hanna/vending-machine/build/main"
+  },
+  {
+    "arguments": [
+      "/usr/bin/gcc",
+      "-c",
+      "-Iinclude",
+      "-Wall",
+      "-Wextra",
+      "-o",
+      "build/main",
+      "src/outputman.c"
+    ],
+    "directory": "/home/hanna/vending-machine",
+    "file": "/home/hanna/vending-machine/src/outputman.c",
+    "output": "/home/hanna/vending-machine/build/main"
+  }
+]
