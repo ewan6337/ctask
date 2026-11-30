@@ -16,28 +16,32 @@ static void get_time(char *str) {
     strftime(str, (size_t)TIME_LEN, "%Y-%m-%d %H:%M:%S", time_info);
 }
 
-static FILE *open_log(void) {
+LogResult logman_init(void) {
     FILE *fp = fopen(log_path, APPEND);
     if (fp != NULL) {
-        return fp;
+        if (fclose(fp) == EOF) {
+            return LOG_CLOSE_FAILED;
+        }
+        return LOGMAN_INIT_SUCCEEDED;
     }
 
     fp = fopen(SUB_LOG_PATH, APPEND);
     if (fp == NULL) {
-        return NULL;
+        return LOG_OPEN_FAILED;
+    }
+    log_path = SUB_LOG_PATH;
+
+    if (fclose(fp) == EOF) {
+        return LOG_CLOSE_FAILED;
     }
 
-    log_path = SUB_LOG_PATH;
-    char ts[TIME_LEN];
-    get_time(ts);
-    fprintf(fp, "%s, log_path was changed to SUB_LOG_PATH\n", ts);
-    return fp;
+    return LOGMAN_INIT_SUCCEEDED;
 }
 
-static LogResult write_log(const int count, ...) {
-    FILE *fp = open_log();
+LogResult write_log(const int count, ...) {
+    FILE *fp = fopen(log_path, APPEND);
     if (fp == NULL) {
-        return FILE_OPEN_FAILED;
+        return LOG_OPEN_FAILED;
     }
 
     char ts[TIME_LEN];
@@ -56,52 +60,8 @@ static LogResult write_log(const int count, ...) {
     int write_failed = ferror(fp);
 
     if (fclose(fp) == EOF) {
-        return FILE_CLOSE_FAILED;
+        return LOG_CLOSE_FAILED;
     }
 
-    return write_failed == 0 ? SUCCESS : FILE_PUT_FAILED;
-}
-
-LogResult log_login_attempt(void) {
-    return write_log(1, "login attempted");
-}
-
-LogResult log_login_failure(const char *reason) {
-    return write_log(2, "login failed", reason);
-}
-
-LogResult log_login_success(const char *user_id) {
-    return write_log(2, "login succeeded", user_id);
-}
-
-LogResult log_admin_login(const char *admin_id) {
-    return write_log(2, "admin logged in", admin_id);
-}
-
-LogResult log_init_machine(void) {
-    return write_log(1, "machine initialized");
-}
-
-LogResult log_print_state(void) {
-    return write_log(1, "state printed");
-}
-
-LogResult log_print_log(void) {
-    return write_log(1, "log printed");
-}
-
-LogResult log_input(const char *target, const char *number) {
-    return write_log(3, "input", target, number);
-}
-
-LogResult log_output(const char *target, const char *number) {
-    return write_log(3, "output", target, number);
-}
-
-LogResult log_logout(void) {
-    return write_log(1, "logged out\n\n");
-}
-
-LogResult log_terminate(void) {
-    return write_log(1, "process terminated\n\n");
+    return write_failed == 0 ? LOG_SUCCEEDED : LOG_PUT_FAILED;
 }
