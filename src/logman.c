@@ -5,7 +5,7 @@
 #include <time.h>
 #include "logman.h"
 
-static const char *const LOG_PATH = "../log/trace_log.txt";
+static const char *const LOG_PATH = "log/trace_log.txt";
 static const char *const APPEND = "a";
 
 static void get_time(char *str) {
