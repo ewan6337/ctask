@@ -5,7 +5,8 @@
 #include <time.h>
 #include "logman.h"
 
-static const char *const LOG_PATH = "log/trace_log.txt";
+static const char *log_path = "log/trace_log.txt";
+static const char *const SUB_LOG_PATH = "../log/trace_log.txt";
 static const char *const APPEND = "a";
 
 static void get_time(char *str) {
@@ -15,44 +16,52 @@ static void get_time(char *str) {
     strftime(str, (size_t)TIME_LEN, "%Y-%m-%d %H:%M:%S", time_info);
 }
 
-static LogResult write_log(const int count, ...) {
+static FILE *open_log(void) {
+    FILE *fp = fopen(log_path, APPEND);
+    if (fp != NULL) {
+        return fp;
+    }
+
+    fp = fopen(SUB_LOG_PATH, APPEND);
+    if (fp == NULL) {
+        return NULL;
+    }
+
+    log_path = SUB_LOG_PATH;
     char ts[TIME_LEN];
     get_time(ts);
+    fprintf(fp, "%s, log_path was changed to SUB_LOG_PATH\n", ts);
+    return fp;
+}
 
-    FILE *fp = fopen(LOG_PATH, APPEND);
+static LogResult write_log(const int count, ...) {
+    FILE *fp = open_log();
     if (fp == NULL) {
         return FILE_OPEN_FAILED;
     }
 
+    char ts[TIME_LEN];
+    get_time(ts);
+    fprintf(fp, "%s", ts);
+
     va_list args;
     va_start(args, count);
-
-    if (fprintf(fp, "%s", ts) < 0) {
-        goto fail;
-    }
     for (int i = 0; i < count; i++) {
-        if (fprintf(fp, ", %s", va_arg(args, const char *)) < 0) {
-            goto fail;
-        }
+        fprintf(fp, ", %s", va_arg(args, const char *));
     }
-    if (fprintf(fp, "\n") < 0) {
-        goto fail;
-    }
-
     va_end(args);
+
+    fputc('\n', fp);
 
     if (fclose(fp) == EOF) {
         return FILE_CLOSE_FAILED;
     }
 
-    return SUCCESS;
-
-fail:
-    va_end(args);
-    if (fclose(fp) == EOF) {
+    if (ferror(fp) == 0) {
+        return SUCCESS;
+    } else {
         return FILE_CLOSE_FAILED;
     }
-    return FILE_PUT_FAILED;
 }
 
 LogResult log_login_attempt(void) {
