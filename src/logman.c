@@ -53,15 +53,13 @@ static LogResult write_log(const int count, ...) {
 
     fputc('\n', fp);
 
+    int write_failed = ferror(fp);
+
     if (fclose(fp) == EOF) {
         return FILE_CLOSE_FAILED;
     }
 
-    if (ferror(fp) == 0) {
-        return SUCCESS;
-    } else {
-        return FILE_CLOSE_FAILED;
-    }
+    return write_failed == 0 ? SUCCESS : FILE_PUT_FAILED;
 }
 
 LogResult log_login_attempt(void) {
