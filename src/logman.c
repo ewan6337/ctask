@@ -29,6 +29,7 @@ LogResult logman_init(void) {
     if (fp == NULL) {
         return LOG_OPEN_FAILED;
     }
+
     log_path = SUB_LOG_PATH;
 
     if (fclose(fp) == EOF) {

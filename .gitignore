@@ -56,7 +56,5 @@ dkms.conf
 
 /.cache/
 /build/
-/info/*
-!/info/.gitkeep
 /log/*
 !/log/.gitkeep

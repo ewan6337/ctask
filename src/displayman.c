@@ -33,23 +33,18 @@ UserResult displayman_init(void) {
 }
 
 UserResult login(const char *id, const char *pw) {
+    write_log(1, "login attempted");
+    int is_admin = strcmp(id, "admin") == 0 ? 1 : 0;
+
     FILE *fp = fopen(user_path, READ);
     if (fp == NULL) {
         return USER_OPEN_FAILED;
     }
 
-    UserResult return_type;
-    write_log(1, "login attempted");
-
-    int is_admin = 0;
-    if (strcmp(id, "admin") == 0) {
-        is_admin = 1;
-    }
-
     char input[INPUT_LEN], str_id[INPUT_LEN], str_pw[INPUT_LEN];
     int found = 0;
     while (fgets(input, INPUT_LEN, fp) != NULL) {
-        if (sscanf(input, "%29s %29s", str_id, str_pw) != 2) {
+        if (sscanf(input, "%29[^,], %29s", str_id, str_pw) != 2) {
             continue;
         }
 
@@ -59,20 +54,18 @@ UserResult login(const char *id, const char *pw) {
         }
     }
 
+    if (fclose(fp) == EOF) {
+        return USER_CLOSE_FAILED;
+    }
+
     if (found == 0) {
-        write_log(3, "login failed", "wrong ID", id);
-        return_type = LOGIN_FAILED;
-        goto end;
+        write_log(2, "login failed", "wrong ID");
+        return LOGIN_FAILED;
     }
 
     if (strcmp(pw, str_pw) != 0) {
         write_log(2, "login failed", "wrong PW");
-        return_type = LOGIN_FAILED;
-        goto end;
-    }
-
-    if (fclose(fp) == EOF) {
-        return USER_CLOSE_FAILED;
+        return LOGIN_FAILED;
     }
 
     if (is_admin == 1) {
@@ -82,10 +75,4 @@ UserResult login(const char *id, const char *pw) {
         write_log(2, "login succeeded", id);
         return USER_LOGIN_SUCCEEDED;
     }
-
-    end:
-    if (fclose(fp) == EOF) {
-        return USER_CLOSE_FAILED;
-    }
-    return return_type;
 }
