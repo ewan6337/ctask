@@ -6,6 +6,7 @@ typedef enum {
     ADMIN_LOGIN_SUCCEEDED,
     USER_LOGIN_SUCCEEDED,
     LOGIN_FAILED,
+    LOGOUT_SUCCEEDED,
     USER_OPEN_FAILED,
     USER_CLOSE_FAILED,
 } UserResult;
@@ -13,5 +14,9 @@ typedef enum {
 UserResult displayman_init(void);
 
 UserResult login(const char *id, const char *pw);
+
+const char *get_id();
+
+void logout();
 
 #endif

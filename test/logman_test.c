@@ -1,8 +1,17 @@
 #include <stdio.h>
 #include "logman.h"
 
-int main() {
-    logman_init();
+int main(void) {
+    switch (logman_init()) {
+        case LOG_CLOSE_FAILED:
+            printf("file close failed\n");
+            break;
+        case LOG_OPEN_FAILED:
+            printf("file open failed\n");
+            break;
+        default:
+            break;
+    }
 
     switch (write_log(1, "login attempted")) {
         case LOG_CLOSE_FAILED:

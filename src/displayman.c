@@ -5,6 +5,9 @@
 #include "displayman.h"
 #include "logman.h"
 
+static char user_id[INPUT_LEN];
+static char user_pw[INPUT_LEN];
+
 static const char *user_path = "info/user_info.txt";
 static const char *const SUB_USER_PATH = "../info/user_info.txt";
 static const char *const READ = "r";
@@ -41,14 +44,14 @@ UserResult login(const char *id, const char *pw) {
         return USER_OPEN_FAILED;
     }
 
-    char input[INPUT_LEN], str_id[INPUT_LEN], str_pw[INPUT_LEN];
+    char input[INPUT_LEN];
     int found = 0;
     while (fgets(input, INPUT_LEN, fp) != NULL) {
-        if (sscanf(input, "%29[^,], %29s", str_id, str_pw) != 2) {
+        if (sscanf(input, "%29[^,], %29s", user_id, user_pw) != 2) {
             continue;
         }
 
-        if (strcmp(id, str_id) == 0) {
+        if (strcmp(id, user_id) == 0) {
             found = 1;
             break;
         }
@@ -63,8 +66,9 @@ UserResult login(const char *id, const char *pw) {
         return LOGIN_FAILED;
     }
 
-    if (strcmp(pw, str_pw) != 0) {
+    if (strcmp(pw, user_pw) != 0) {
         write_log(2, "login failed", "wrong PW");
+        logout();
         return LOGIN_FAILED;
     }
 
@@ -75,4 +79,14 @@ UserResult login(const char *id, const char *pw) {
         write_log(2, "login succeeded", id);
         return USER_LOGIN_SUCCEEDED;
     }
+}
+
+const char *get_id() {
+    return user_id;
+}
+
+void logout() {
+    write_log(1, "logged out\n\n");
+    user_id[0] = '\0';
+    user_pw[0] = '\0';
 }
