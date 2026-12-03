@@ -13,7 +13,7 @@ static char user_pw[INPUT_LEN];
 static int is_logged_in = 0;
 
 UserResult login(const char *id, const char *pw) {
-    write_log(1, "login attempted");
+    log_login_attempt();
     int is_admin = strcmp(id, "admin") == 0 ? 1 : 0;
 
     FILE *fp = fopen(USER_PATH, READ);
@@ -39,29 +39,29 @@ UserResult login(const char *id, const char *pw) {
     }
 
     if (found == 0) {
-        write_log(2, "login failed", "wrong ID");
+        log_login_failure("wrong ID");
         return LOGIN_FAILED;
     }
 
     if (strcmp(pw, user_pw) != 0) {
-        write_log(2, "login failed", "wrong PW");
+        log_login_failure("wrong PW");
         logout();
         return LOGIN_FAILED;
     }
 
     if (is_admin == 1) {
-        write_log(1, "admin logged in");
+        log_admin_login();
         is_logged_in = 2;
         return ADMIN_LOGIN_SUCCEEDED;
     } else {
-        write_log(2, "login succeeded", id);
+        log_login_success(id);
         is_logged_in = 1;
         return USER_LOGIN_SUCCEEDED;
     }
 }
 
 const char *get_id() {
-    if (is_logged_in != 0) {
+    if (is_logged_in == 0) {
         return NULL;
     }
     return user_id;
@@ -71,7 +71,8 @@ int logout() {
     if (is_logged_in == 0) {
         return 1;
     }
-    write_log(1, "logged out\n\n");
+    log_logout();
+    is_logged_in = 0;
     user_id[0] = '\0';
     user_pw[0] = '\0';
     return 0;
