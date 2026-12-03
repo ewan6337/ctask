@@ -35,8 +35,8 @@ int main(void) {
     check("log_print_state", log_print_state());
     check("log_print_log", log_print_log());
 
-    check("log_input", log_input("coin", "500"));
-    check("log_output", log_output("cola", "1"));
+    check("log_input", log_input("coin", 500));
+    check("log_output", log_output("cola", 1));
 
     check("log_logout", log_logout());
     check("log_terminate", log_terminate());
