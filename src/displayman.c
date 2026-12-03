@@ -5,41 +5,18 @@
 #include "displayman.h"
 #include "logman.h"
 
-static char user_id[INPUT_LEN];
-static char user_pw[INPUT_LEN];
-
-static const char *user_path = "info/user_info.txt";
-static const char *const SUB_USER_PATH = "../info/user_info.txt";
+static const char *const USER_PATH = "info/user_info.txt";
 static const char *const READ = "r";
 
-UserResult displayman_init(void) {
-    FILE *fp = fopen(user_path, READ);
-    if (fp != NULL) {
-        if (fclose(fp) == EOF) {
-            return USER_CLOSE_FAILED;
-        }
-        return DISPLAYMAN_INIT_SUCCEEDED;
-    }
-
-    fp = fopen(SUB_USER_PATH, READ);
-    if (fp == NULL) {
-        return USER_OPEN_FAILED;
-    }
-
-    user_path = SUB_USER_PATH;
-
-    if (fclose(fp) == EOF) {
-        return USER_CLOSE_FAILED;
-    }
-
-    return DISPLAYMAN_INIT_SUCCEEDED;
-}
+static char user_id[INPUT_LEN];
+static char user_pw[INPUT_LEN];
+static int is_logged_in = 0;
 
 UserResult login(const char *id, const char *pw) {
     write_log(1, "login attempted");
     int is_admin = strcmp(id, "admin") == 0 ? 1 : 0;
 
-    FILE *fp = fopen(user_path, READ);
+    FILE *fp = fopen(USER_PATH, READ);
     if (fp == NULL) {
         return USER_OPEN_FAILED;
     }
@@ -74,19 +51,28 @@ UserResult login(const char *id, const char *pw) {
 
     if (is_admin == 1) {
         write_log(1, "admin logged in");
+        is_logged_in = 2;
         return ADMIN_LOGIN_SUCCEEDED;
     } else {
         write_log(2, "login succeeded", id);
+        is_logged_in = 1;
         return USER_LOGIN_SUCCEEDED;
     }
 }
 
 const char *get_id() {
+    if (is_logged_in != 0) {
+        return NULL;
+    }
     return user_id;
 }
 
-void logout() {
+int logout() {
+    if (is_logged_in == 0) {
+        return 1;
+    }
     write_log(1, "logged out\n\n");
     user_id[0] = '\0';
     user_pw[0] = '\0';
+    return 0;
 }

@@ -11,12 +11,10 @@ typedef enum {
     USER_CLOSE_FAILED,
 } UserResult;
 
-UserResult displayman_init(void);
-
 UserResult login(const char *id, const char *pw);
 
 const char *get_id();
 
-void logout();
+int logout();
 
 #endif
