@@ -2,7 +2,6 @@
 #define LOGMAN_H
 
 typedef enum {
-  LOGMAN_INIT_SUCCEEDED,
   LOG_SUCCEEDED,
   LOG_OPEN_FAILED,
   LOG_PUT_FAILED,
@@ -17,6 +16,7 @@ LogResult log_init_machine(void);
 
 LogResult log_print_state(void);
 LogResult log_print_log(void);
+void print_log(void);
 
 LogResult log_input(const char *target, int number);
 LogResult log_output(const char *target, int number);

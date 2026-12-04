@@ -2,7 +2,6 @@
 #define DISPLAYMAN_H
 
 typedef enum {
-  DISPLAYMAN_INIT_SUCCEEDED,
   ADMIN_LOGIN_SUCCEEDED,
   USER_LOGIN_SUCCEEDED,
   LOGIN_FAILED,
@@ -12,8 +11,8 @@ typedef enum {
 
 UserResult login(const char *id, const char *pw);
 
-const char *get_id();
+const char *get_id(void);
 
-int logout();
+int logout(void);
 
 #endif

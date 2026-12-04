@@ -75,9 +75,12 @@ DrinkResult subtract_drink(int var, int num) {
 
 void print_state(void) {
   log_print_state();
+  int total = 0;
   for (int i = 0; i < CAN_COUNT; i++) {
     const Can *can = &state[i];
+    total += can->count * can->price;
     printf("name : %s, price : %d, count : %d\n", can->name, can->price,
            can->count);
   }
+  printf("total : %d\n", total);
 }

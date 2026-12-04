@@ -1,9 +1,9 @@
 #define INPUT_LEN 30
 
-#include <stdio.h>
-#include <string.h>
 #include "displayman.h"
 #include "logman.h"
+#include <stdio.h>
+#include <string.h>
 
 static const char *const USER_PATH = "info/user_info.txt";
 static const char *const READ = "r";
@@ -61,14 +61,14 @@ UserResult login(const char *id, const char *pw) {
   }
 }
 
-const char *get_id() {
+const char *get_id(void) {
   if (is_logged_in == 0) {
     return NULL;
   }
   return user_id;
 }
 
-int logout() {
+int logout(void) {
   if (is_logged_in == 0) {
     return 1;
   }

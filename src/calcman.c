@@ -41,7 +41,7 @@ CalcResult init_calcman(void) {
   return CALCMAN_INIT_SUCCEEDED;
 }
 
-CalcResult clac_extra(Money *input, Money *receive, Money *out) {
+CalcResult calc_extra(Money *input, Money *receive, Money *out) {
   int extra = total(input) - total(receive);
   if (extra < 0) {
     return NOT_ENOUGH_MONEY;
@@ -109,7 +109,9 @@ CalcResult pop_money(Money *input) {
   state.p500 -= input->p500;
   state.p100 -= input->p100;
 
-  log_output("coin", total(input));
+  if (total(input) != 0) {
+    log_output("coin", total(input));
+  }
   return PAY_SUCCEEDED;
 }
 

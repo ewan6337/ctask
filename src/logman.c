@@ -1,5 +1,6 @@
 #define TIME_LEN 20
 #define NUM_LEN 12
+#define LINE_LEN 128
 
 #include "logman.h"
 #include <stdarg.h>
@@ -8,6 +9,7 @@
 
 static const char *const LOG_PATH = "log/trace_log.txt";
 static const char *const APPEND = "a";
+static const char *const READ = "r";
 
 static void get_time(char *str) {
   time_t current_time = time(NULL);
@@ -61,6 +63,23 @@ LogResult log_init_machine(void) { return write_log(1, "machine initialized"); }
 LogResult log_print_state(void) { return write_log(1, "state printed"); }
 
 LogResult log_print_log(void) { return write_log(1, "log printed"); }
+
+void print_log(void) {
+  log_print_log();
+
+  FILE *fp = fopen(LOG_PATH, READ);
+  if (fp == NULL) {
+    printf("log open failed\n");
+    return;
+  }
+
+  char line[LINE_LEN];
+  while (fgets(line, LINE_LEN, fp) != NULL) {
+    printf("%s", line);
+  }
+
+  fclose(fp);
+}
 
 LogResult log_input(const char *target, int number) {
   char num_str[NUM_LEN];

@@ -6,8 +6,6 @@ static int failures = 0;
 
 static const char *result_name(UserResult result) {
   switch (result) {
-  case DISPLAYMAN_INIT_SUCCEEDED:
-    return "DISPLAYMAN_INIT_SUCCEEDED";
   case ADMIN_LOGIN_SUCCEEDED:
     return "ADMIN_LOGIN_SUCCEEDED";
   case USER_LOGIN_SUCCEEDED:
